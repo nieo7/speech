@@ -1,0 +1,18 @@
+{
+  "name": "語音轉文字",
+  "short_name": "語音轉文字",
+  "description": "中文與英文語音轉文字工具",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f0f4f8",
+  "theme_color": "#f0f4f8",
+  "icons": [
+    {
+      "src": "/app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
