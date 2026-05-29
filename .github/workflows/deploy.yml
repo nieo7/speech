@@ -3,33 +3,28 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches:
-      - main  # 當 main 分支有 push 時自動觸發
+      - main
 
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
 
     steps:
-      # 步驟 1：取出程式碼
       - name: Checkout
         uses: actions/checkout@v4
 
-      # 步驟 2：設定 Node.js 環境
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
           cache: 'npm'
 
-      # 步驟 3：安裝相依套件
       - name: Install dependencies
-        run: npm install
+        run: npm ci
 
-      # 步驟 4：執行 build
       - name: Build
         run: npm run build
 
-      # 步驟 5：部署 dist 資料夾到 GitHub Pages
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v4
         with:
